@@ -21,6 +21,19 @@ sudo mysql
     GRANT ALL PRIVILEGES ON groundstation.* TO 'groundstation'@'localhost' IDENTIFIED BY [YOUR-MYSQL-PASSWORD-HERE];  
     quit
 
-pip3 install django  
 
+pip3 install django-background-tasks==1.2.0  
+pip3 install django-cors-headers==3.0.2  
+pip3 install django-graphos==0.3.41
+pip3 uninstall Django  
+pip3 install Django==2.2.2  
 
+nano /home/ubuntu/.local/lib/python3.6/site-packages/django/db/backends/mysql/base.py  
+    --->>>[Change line 36 from 'if version < (1, 3, 13):' to 'if version < (1, 3, 10):']<<<---  
+    --->>>[Press Ctrl+X]<<<---  
+    --->>>[Press Enter ]<<<---  
+
+nano groundstation/settings.py  
+    --->>>[On line 29, add the server's IP address and domain name(s) to the ALLOWED_HOSTS array]<<<---  
+    --->>>[Press Ctrl+X]<<<---  
+    --->>>[Press Enter ]<<<---  
