@@ -5,7 +5,8 @@ sudo apt-get install python3-pip
 sudo apt-get install python3-dev  
 sudo apt-get install libmysqlclient-dev  
 sudo apt-get install mysql-server  
-sudo apt-get install python3-mysqldb
+sudo apt-get install python3-mysqldb  
+sudo apt-get install python3-venv  
 
 cd ~  
 mkdir GroundStationRepos  
@@ -39,3 +40,16 @@ nano groundstation/settings.py
     --->>>[On line 29, add the server's IP address and domain name(s) to the ALLOWED_HOSTS array]<<<---  
     --->>>[Press Ctrl+X]<<<---  
     --->>>[Press Enter ]<<<---  
+
+python3 manage.py migrate
+screen -d -m python3 manage.py process-tasks
+screen -d -m sudo python3 manage.py runserver 0.0.0.0:80
+
+
+----->>>>>THINGS TO ADD<<<<<-----  
+----->>>>>THINGS TO ADD<<<<<-----  
+----->>>>>THINGS TO ADD<<<<<-----  
+----->>>>>THINGS TO ADD<<<<<-----  
+----->>>>>THINGS TO ADD<<<<<-----  
+https://www.youtube.com/watch?v=Sa_kQheCnds  
+https://www.youtube.com/watch?v=NhidVhNHfeU  
