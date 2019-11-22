@@ -12,7 +12,9 @@ mkdir GroundStationRepos
 cd GroundStationRepos  
 git clone https://github.com/CodyAnderson/GlobalCircuitGroundStation.git  
 cd GlobalCircuitGroundStation  
+git checkout develop  
 cd groundstation
+
 
 --->>>COPY super_secrets.py IN PLACE HERE<<<---
 
