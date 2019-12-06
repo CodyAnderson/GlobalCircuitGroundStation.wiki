@@ -56,23 +56,36 @@ https://www.youtube.com/watch?v=NhidVhNHfeU
 
 
 
+
+
+cd ~/GroundStationRepos/GlobalCircuitGroundStation  
+python3 -m venv groundstation/venv --system-site-packages  
+
+
 sudo apt-get install apache2  
 sudo apt-get install libapache2-mod-wsgi-py3  
 
 cd /etc/apache2/sites-available/  
 sudo cp 000-default.conf django_project.conf  
+
+sudo nano django_project.conf  
     --->>>[ADD THE FOLLOWING TO AROUND LINE 30:
-        <Directory /home/ubuntu/GroundStationRepos/GlobalCircuitGroundStation/groundstation/groundstatio$
+        <Directory /home/ubuntu/GroundStationRepos/GlobalCircuitGroundStation/groundstation/groundstation/>
                 <Files wsgi.py>
                         Require all granted
                 </Files>
         </Directory>
 
-        WSGIScriptAlias / /home/ubuntu/GroundStationRepos/GlobalCircuitGroundStation/groundstation/groun$
-        WSGIDaemonProcess GroundStationApp python-path=/home/ubuntu/GroundStationRepos/GlobalCircuitGrou$
+        WSGIScriptAlias / /home/ubuntu/GroundStationRepos/GlobalCircuitGroundStation/groundstation/groundstation/wsgi.py
+        WSGIDaemonProcess GroundStationApp python-path=/home/ubuntu/GroundStationRepos/GlobalCircuitGroundStation/groundstation
         WSGIProcessGroup GroundStationApp
     ]<<<---
 
 
 
 sudo a2ensite django_project.conf  
+sudo a2dissite 000-default.conf  
+
+cd ~/GroundStationRepos/GlobalCircuitGroundStation/  
+sudo chown :www-data groundstation/  
+
