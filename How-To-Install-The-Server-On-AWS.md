@@ -27,7 +27,7 @@ sudo mysql
 
 pip3 install django-background-tasks==1.2.0  
 pip3 install django-cors-headers==3.0.2  
-pip3 install django-graphos==0.3.41
+pip3 install django-graphos==0.3.41  
 pip3 uninstall Django  
 pip3 install Django==2.2.2  
 
@@ -41,9 +41,9 @@ nano groundstation/settings.py
     --->>>[Press Ctrl+X]<<<---  
     --->>>[Press Enter ]<<<---  
 
-python3 manage.py migrate
-screen -d -m python3 manage.py process-tasks
-screen -d -m sudo python3 manage.py runserver 0.0.0.0:80
+python3 manage.py migrate  
+screen -d -m python3 manage.py process-tasks  
+screen -d -m sudo python3 manage.py runserver 0.0.0.0:80  
 
 
 ----->>>>>THINGS TO ADD<<<<<-----  
