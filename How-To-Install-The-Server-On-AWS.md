@@ -53,3 +53,26 @@ screen -d -m sudo python3 manage.py runserver 0.0.0.0:80
 ----->>>>>THINGS TO ADD<<<<<-----  
 https://www.youtube.com/watch?v=Sa_kQheCnds  
 https://www.youtube.com/watch?v=NhidVhNHfeU  
+
+
+
+sudo apt-get install apache2  
+sudo apt-get install libapache2-mod-wsgi-py3  
+
+cd /etc/apache2/sites-available/  
+sudo cp 000-default.conf django_project.conf  
+    --->>>[ADD THE FOLLOWING TO AROUND LINE 30:
+        <Directory /home/ubuntu/GroundStationRepos/GlobalCircuitGroundStation/groundstation/groundstatio$
+                <Files wsgi.py>
+                        Require all granted
+                </Files>
+        </Directory>
+
+        WSGIScriptAlias / /home/ubuntu/GroundStationRepos/GlobalCircuitGroundStation/groundstation/groun$
+        WSGIDaemonProcess GroundStationApp python-path=/home/ubuntu/GroundStationRepos/GlobalCircuitGrou$
+        WSGIProcessGroup GroundStationApp
+    ]<<<---
+
+
+
+sudo a2ensite django_project.conf  
